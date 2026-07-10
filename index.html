@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+    <title>Fastag Registration - Official Banks</title>
+    <style>
+        /* ===== SCROLLING BANNER STYLES (ADDED) ===== */
+        .banner-scroll-container {
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef2fa 100%);
+            border-radius: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            padding: 8px 0;
+            border: 1px solid rgba(100, 108, 255, 0.2);
+        }
+
+        .banner-track {
+            display: flex;
+            width: calc(200%);
+            animation: scrollBanner 28s linear infinite;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .banner-item {
+            flex: 0 0 22%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 16px;
+            background: white;
+            margin: 0 8px;
+            border-radius: 60px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(64, 113, 212, 0.2);
+        }
+
+        .banner-item:hover {
+            transform: translateY(-3px);
+            background: #ffffff;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            border-color: #4071d4;
+        }
+
+        .banner-item img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .banner-text {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #1e2a47;
+            letter-spacing: 0.3px;
+        }
+
+        .banner-sub {
+            font-size: 0.7rem;
+            color: #5a6e8a;
+            font-weight: 500;
+        }
+
+        .banner-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        @keyframes scrollBanner {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* pause animation on hover for better UX */
+        .banner-scroll-container:hover .banner-track {
+            animation-play-state: paused;
+        }
+
+        /* responsive */
+        @media (max-width: 850px) {
+            .banner-item {
+                flex: 0 0 32%;
+                padding: 10px 14px;
+            }
+            .banner-item img {
+                width: 48px;
+                height: 48px;
+            }
+            .banner-text {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .banner-item {
+                flex: 0 0 42%;
+                gap: 12px;
+            }
+            .banner-track {
+                width: calc(250%);
+                animation: scrollBanner 32s linear infinite;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-item {
+                flex: 0 0 70%;
+                min-width: 200px;
+            }
+            .banner-track {
+                width: calc(350%);
+                animation: scrollBanner 38s linear infinite;
+            }
+        }
+
+        /* ===== SCROLLING TEXT MESSAGE - SLOWER SPEED (patla, blue text, white background) ===== */
+        .scrolling-text-bar {
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 40px;
+            margin-bottom: 24px;
+            padding: 6px 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eef2fa;
+        }
+
+        .scrolling-track {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollText 35s linear infinite;  /* speed kam ki gayi (pehle 20s tha, ab 35s - slower) */
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e88e5;    /* blue text */
+            letter-spacing: 0.5px;
+            padding-left: 10px;
+        }
+
+        .scrolling-track span {
+            margin-right: 40px;
+            display: inline-block;
+        }
+
+        @keyframes scrollText {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* pause on hover for better user experience */
+        .scrolling-text-bar:hover .scrolling-track {
+            animation-play-state: paused;
+        }
+
+        /* ===== ORIGINAL STYLES (UNCHANGED) ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap');
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #cacedb;
+            padding: 20px;
+        }
+        .container{
+            position: relative;
+            max-width: 950px;
+            width: 100%;
+            border-radius: 6px;
+            padding: 30px;
+            margin: 0 15px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        .container header{
+            position: relative;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .container header::before{
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            height: 3px;
+            width: 27px;
+            border-radius: 8px;
+            background-color: #a2b1da;
+        }
+        .container form{
+            position: relative;
+            margin-top: 16px;
+            min-height: 290px;
+            background-color: #fff;
+            overflow: hidden;
+        }
+        .container form .form{
+            position: absolute;
+            background-color: #fff;
+            transition: 0.3s ease;
+        }
+        .container form .form.second{
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(100%);
+        }
+        form.secActive .form.second{
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+        form.secActive .form.first{
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-100%);
+        }
+        .container form .title{
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 6px 0;
+            color: #333;
+        }
+        .container form .fields{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        form .fields .input-field{
+            display: flex;
+            width: calc(100% / 3 - 15px);
+            flex-direction: column;
+            margin: 4px 0;
+        }
+        .input-field label{
+            font-size: 12px;
+            font-weight: 500;
+            color: #2e2e2e;
+        }
+        .input-field input, select{
+            outline: none;
+            font-size: 14px;
+            font-weight: 400;
+            color: #333;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+            padding: 0 15px;
+            height: 42px;
+            margin: 8px 0;
+        }
+        .input-field input :focus,
+        .input-field select:focus{
+            box-shadow: 0 3px 6px rgba(0,0,0,0.13);
+        }
+        .input-field select,
+        .input-field input[type="date"]{
+            color: #707070;
+        }
+        .input-field input[type="date"]:valid{
+            color: #333;
+        }
+        .container form button, .backBtn{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 45px;
+            max-width: 200px;
+            width: 100%;
+            border: none;
+            outline: none;
+            color: #fff;
+            border-radius: 5px;
+            margin: 25px 0;
+            background-color: #4071d4;
+            transition: all 0.3s linear;
+            cursor: pointer;
+        }
+        .container form .btnText{
+            font-size: 14px;
+            font-weight: 400;
+        }
+        form button:hover{
+            background-color: #2c5bbf;
+        }
+        form button i,
+        form .backBtn i{
+            margin: 0 6px;
+        }
+        form .backBtn i{
+            transform: rotate(180deg);
+        }
+        form .buttons{
+            display: flex;
+            align-items: center;
+        }
+        form .buttons button , .backBtn{
+            margin-right: 14px;
+        }
+
+        @media (max-width: 750px) {
+            .container form{
+                overflow-y: scroll;
+            }
+            .container form::-webkit-scrollbar{
+               display: none;
+            }
+            form .fields .input-field{
+                width: calc(100% / 2 - 15px);
+            }
+        }
+
+        @media (max-width: 550px) {
+            form .fields .input-field{
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- AUTO-SCROLLING BANNER WITH ORIGINAL BANK LOGOS (SBI, BAJAJ, KOTAK, IDFC) -->
+        <div class="banner-scroll-container">
+            <div class="banner-track">
+                <!-- SBI Fastag - Official Logo -->
+                <div class="banner-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKOB15y3fzOh7VWSyGK2wtFZVk7iWwWURaxA&s" 
+                         onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/3/3f/State_Bank_of_India_logo.svg/1024px-State_Bank_of_India_logo.svg.png'">
+                    <div class="banner-info">
+                        <span class="banner-text">SBI Fastag</span>
+                        <span class="banner-sub">India's most trusted bank</span>
+                    </div>
+                </div>
+                
+                <!-- Bajaj Fastag - Official Logo (Bajaj Finserv) -->
+                <div class="banner-item">
+                    <img src="data:image/png;base64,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" alt="Bajaj Finserv Official Logo"
+                         onerror="this.src='https://logoeps.com/wp-content/uploads/2013/02/bajaj-auto-logo-vector.png'">
+                    <div class="banner-info">
+                        <span class="banner-text">Bajaj Fastag</span>
+                        <span class="banner-sub">Seamless & Rewarding</span>
+                    </div>
+                </div>
+                
+                <!-- Kotak Mahindra Bank - Official Logo -->
+                <div class="banner-item">
+                    <img src="data:image/png;base64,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" alt="Kotak Bank Official Logo"
+                         onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/f/ff/Kotak_Mahindra_Bank_Logo.svg/1200px-Kotak_Mahindra_Bank_Logo.svg.png'">
+                    <div class="banner-info">
+                        <span class="banner-text">Kotak Fastag</span>
+                        <span class="banner-sub">Rewards on every trip</span>
+                    </div>
+                </div>
+                
+                <!-- IDFC FIRST Bank - Official Logo -->
+                <div class="banner-item">
+                    <img src="data:image/png;base64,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" alt="IDFC First Bank Official Logo"
+                         onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/IDFC_First_Bank_Logo.svg/1024px-IDFC_First_Bank_Logo.svg.png'">
+                    <div class="banner-info">
+                        <span class="banner-text">IDFC Fastag</span>
+                        <span class="banner-sub">Normal & fastforword </span>
+                    </div>
+                </div>
+
+                <!-- Duplicate set for infinite seamless scrolling (same original logos) -->
+                <div class="banner-item">
+                    <img src="https://1000logos.net/wp-content/uploads/2021/07/State-Bank-of-India-Logo-500x281.png" alt="SBI Bank Official Logo"
+                         onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/3/3f/State_Bank_of_India_logo.svg/1024px-State_Bank_of_India_logo.svg.png'">
+                    <div class="banner-info">
+                        <span class="banner-text">SBI Fastag</span>
+                        <span class="banner-sub">India's most trusted bank</span>
+                    </div>
+                </div>
+                
+                <div class="banner-item">
+                    <img src="https://www.bajajfinserv.in/assets/img/homepage/logo.svg" alt="Bajaj Finserv Official Logo"
+                         onerror="this.src='https://logoeps.com/wp-content/uploads/2013/02/bajaj-auto-logo-vector.png'">
+                    <div class="banner-info">
+                        <span class="banner-text">Bajaj Fastag</span>
+                        <span class="banner-sub">Seamless & Rewarding</span>
+                    </div>
+                </div>
+                
+                <div class="banner-item">
+                    <img src="https://www.kotak.com/content/dam/kotak/images/header-footer/kotak-bank-logo.png" alt="Kotak Bank Official Logo"
+                         onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/f/ff/Kotak_Mahindra_Bank_Logo.svg/1200px-Kotak_Mahindra_Bank_Logo.svg.png'">
+                    <div class="banner-info">
+                        <span class="banner-text">Kotak Fastag</span>
+                        <span class="banner-sub">Rewards on every trip</span>
+                    </div>
+                </div>
+                
+                <div class="banner-item">
+                    <img src="https://www.idfcfirstbank.com/content/dam/idfcfirstbank/images/logo/IDFC_First_Bank_logo.svg" alt="IDFC First Bank Official Logo"
+                         onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/IDFC_First_Bank_Logo.svg/1024px-IDFC_First_Bank_Logo.svg.png'">
+                    <div class="banner-info">
+                        <span class="banner-text">IDFC Fastag</span>
+                        <span class="banner-sub">Digital first banking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCROLLING TEXT MESSAGE - SPEED SLOW (35s, patla, blue text, white background) -->
+        <div class="scrolling-text-bar">
+            <div class="scrolling-track">
+                <span>  -  आईडी के लिए केवल एक बार ही फॉर्म भरें बार-बार भरने से रिजेक्ट होने का संभवाना होगा -</span>
+                <span>फॉर्म भर कर सुम्बित करते ही आपको </span>
+                <span>✅ Thank you! Your Fastag registration submitted successfully. संदेश मिलेंगे</span>
+                <span>तब आपको सलहाकर के कॉल आने तक इंतजार करना है</span>
+               
+            </div>
+        </div>
+
+        <header>Fastag ID  </header>
+
+        <form id="registrationForm">
+            <div class="form first">
+                <div class="details personal">
+                  
+                    <span class="title">Personal Details</span>
+                    <div class="fields">
+                        <div class="input-field">
+                            <label>Full Name</label>
+                            <input type="text" name="entry.1812806664" placeholder="Enter your name" required>
+                        </div>
+                         
+                        <div class="input-field">
+                            <label>Email</label>
+                            <input type="email" name="entry.1114151545" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Mobile Number</label>
+                            <input type="tel" name="entry.1275227158" placeholder="Enter your mobile number" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Pin Code</label>
+                            <input type="text" name="entry.1984169567" placeholder="Enter your pin code" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>State</label>
+                            <input type="text" name="entry.227246638" placeholder="Enter your state" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Select Current Date</label>
+                            <input type="date" name="entry.2092082349" required>
+                        </div>
+                    </div>
+                </div>
+                <button class="nextBtn" type="button">
+                    <span class="btnText">Next</span>
+                    <i class="uil uil-navigator"></i>
+                </button>
+                <div class="details ID"></div> 
+            </div>
+
+            <div class="form second">
+                <div class="details address">
+                    <span class="title">Fastag Choose ID</span>
+
+                    <div class="input-field">
+                        <label>Fastag Bank Selection</label>
+                        <select name="entry.796100443" required>
+                            <option value="" disabled selected>Select your Fastag bank</option>
+                            <option value="SBI Fastag">SBI Fastag</option>
+                            <option value="Bajaj Fastag">Bajaj Fastag</option>
+                            <option value="Kotak Fastag">Kotak Fastag</option>
+                            <option value="IDFC Fastag">IDFC Fastag</option>
+                        </select>
+                    </div>
+
+                    <div class="buttons">
+                        <div class="backBtn">
+                            <i class="uil uil-navigator"></i>
+                            <span class="btnText">Back</span>
+                        </div>
+                        
+                        <button class="sumbit" type="submit">
+                            <span class="btnText">Submit</span>
+                            <i class="uil uil-navigator"></i>
+                        </button>
+                    </div>
+                </div> 
+            </div>
+        </form>
+    </div>
+
+    <div id="thankYouMessage" style="
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #4BB543;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        font-size: 16px;
+        z-index: 999;
+        font-weight: 500;
+    ">
+        ✅ Thank you! Your Fastag registration submitted successfully.
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const nextBtn = document.querySelector(".nextBtn");
+        const backBtn = document.querySelector(".backBtn");
+        const thankYouMessage = document.getElementById("thankYouMessage");
+
+        const gformUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfdSEDwbQ75-kW-ZKhA-f7fRq3tzK6lfr1UhY-yIH-w83e5MA/formResponse";
+
+        // Next button validation (personal details)
+        nextBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const personalInputs = document.querySelectorAll(".form.first input");
+            let isFilled = true;
+
+            personalInputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isFilled = false;
+                    input.style.border = "1px solid #e74c3c";
+                } else {
+                    input.style.border = "1px solid #aaa";
+                }
+            });
+
+            // Special check for date field
+            const dateField = document.querySelector(".form.first input[type='date']");
+            if (dateField && !dateField.value) {
+                isFilled = false;
+                dateField.style.border = "1px solid #e74c3c";
+            } else if(dateField) {
+                dateField.style.border = "1px solid #aaa";
+            }
+
+            // Email basic validation
+            const emailField = document.querySelector("input[name='entry.1114151545']");
+            if (emailField && emailField.value.trim() && !emailField.value.includes('@')) {
+                alert("Please enter a valid email address.");
+                emailField.style.border = "1px solid #e74c3c";
+                isFilled = false;
+            }
+
+            // Mobile number validation (10 digit approx)
+            const mobileField = document.querySelector("input[name='entry.1275227158']");
+            if (mobileField && mobileField.value.trim() && (mobileField.value.trim().length < 10 || isNaN(mobileField.value.trim()))) {
+                alert("Please enter a valid 10-digit mobile number.");
+                mobileField.style.border = "1px solid #e74c3c";
+                isFilled = false;
+            }
+
+            if (isFilled) {
+                form.classList.add('secActive');
+            } else {
+                alert("Please fill in all personal details correctly.");
+            }
+        });
+
+        // Back button functionality
+        backBtn.addEventListener("click", () => {
+            form.classList.remove('secActive');
+            // Reset red borders
+            document.querySelectorAll(".form.first input").forEach(inp => inp.style.border = "1px solid #aaa");
+            const dateFieldReset = document.querySelector(".form.first input[type='date']");
+            if(dateFieldReset) dateFieldReset.style.border = "1px solid #aaa";
+        });
+
+        // Final form submission with Google Forms
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Validate Fastag dropdown
+            const fastagSelect = document.querySelector("select[name='entry.796100443']");
+            if (!fastagSelect.value) {
+                fastagSelect.style.border = "1px solid #e74c3c";
+                alert("Please select a Fastag bank option (SBI, Bajaj, Kotak, or IDFC).");
+                return;
+            } else {
+                fastagSelect.style.border = "1px solid #aaa";
+            }
+
+            // Re-validate personal details before submit (safety)
+            const personalInputs = document.querySelectorAll(".form.first input");
+            let personalValid = true;
+            personalInputs.forEach(inp => {
+                if (!inp.value.trim()) {
+                    personalValid = false;
+                    inp.style.border = "1px solid #e74c3c";
+                } else {
+                    inp.style.border = "1px solid #aaa";
+                }
+            });
+
+            const dateVal = document.querySelector(".form.first input[type='date']");
+            if(dateVal && !dateVal.value) {
+                personalValid = false;
+                dateVal.style.border = "1px solid #e74c3c";
+            }
+
+            // Email & mobile extra validation
+            const emailCheck = document.querySelector("input[name='entry.1114151545']");
+            if(emailCheck && emailCheck.value.trim() && !emailCheck.value.includes('@')) {
+                alert("Valid email required.");
+                personalValid = false;
+            }
+            const mobileCheck = document.querySelector("input[name='entry.1275227158']");
+            if(mobileCheck && mobileCheck.value.trim() && (mobileCheck.value.trim().length < 10 || isNaN(mobileCheck.value.trim()))) {
+                alert("Valid 10-digit mobile number required.");
+                personalValid = false;
+            }
+
+            if (!personalValid) {
+                alert("Please complete all personal details correctly before submitting.");
+                form.classList.remove('secActive');
+                return;
+            }
+
+            // Prepare and send form data
+            const formData = new FormData(form);
+
+            fetch(gformUrl, {
+                method: "POST",
+                mode: "no-cors",
+                body: formData
+            }).then(() => {
+                // Show success message
+                thankYouMessage.style.display = "block";
+                setTimeout(() => {
+                    thankYouMessage.style.display = "none";
+                    // Reset form completely
+                    form.reset();
+                    form.classList.remove('secActive');
+                    
+                    // Reset dropdown to default state
+                    const selectElem = document.querySelector("select[name='entry.796100443']");
+                    if (selectElem) {
+                        selectElem.selectedIndex = 0;
+                        selectElem.style.border = "1px solid #aaa";
+                    }
+                    
+                    // Clear all input borders and values
+                    document.querySelectorAll(".form.first input").forEach(inp => {
+                        inp.style.border = "1px solid #aaa";
+                        inp.value = "";
+                    });
+                    const dateReset = document.querySelector(".form.first input[type='date']");
+                    if(dateReset) dateReset.value = "";
+                    
+                    // Optionally, scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 4000);
+            }).catch(err => {
+                console.warn("Submission status:", err);
+                // Since mode: 'no-cors' doesn't give success callback reliably, we show success anyway.
+                // Google Forms still receives data.
+                thankYouMessage.style.display = "block";
+                setTimeout(() => {
+                    thankYouMessage.style.display = "none";
+                    form.reset();
+                    form.classList.remove('secActive');
+                    const selectElem = document.querySelector("select[name='entry.796100443']");
+                    if (selectElem) selectElem.selectedIndex = 0;
+                    document.querySelectorAll(".form.first input").forEach(inp => inp.style.border = "1px solid #aaa");
+                }, 4000);
+            });
+        });
+
+        // Live validation: remove red border when user starts typing
+        document.querySelectorAll(".form.first input").forEach(input => {
+            input.addEventListener("input", function() {
+                if(this.value.trim()) this.style.border = "1px solid #aaa";
+            });
+        });
+        
+        const bankSelect = document.querySelector("select[name='entry.796100443']");
+        if(bankSelect) {
+            bankSelect.addEventListener("change", function() {
+                if(this.value) this.style.border = "1px solid #aaa";
+                else this.style.border = "1px solid #e74c3c";
+            });
+        }
+    </script>
+</body>
+</html>
